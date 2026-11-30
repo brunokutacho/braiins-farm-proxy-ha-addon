@@ -15,10 +15,10 @@ body:
     validations:
       required: true
   - type: input
-    id: addon_version
+    id: app_version
     attributes:
-      label: Add-on version
-      placeholder: "e.g. 0.1.2"
+      label: App version
+      placeholder: "e.g. 0.1.3"
     validations:
       required: true
   - type: input
@@ -35,8 +35,8 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: Add-on log
-      description: From the add-on's Log tab (personal data removed).
+      label: App log
+      description: From the app's Log tab (personal data removed).
       render: text
   - type: checkboxes
     id: redacted

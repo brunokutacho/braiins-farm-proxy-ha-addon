@@ -1,4 +1,6 @@
-# Braiins Farm Proxy – Home Assistant add-on (unofficial)
+# Braiins Farm Proxy – Home Assistant app (unofficial)
+
+*Home Assistant renamed add-ons to **apps** in version 2026.2. If you are looking for this as an "add-on", this is it.*
 
 [Português](README.pt-BR.md)
 
@@ -9,7 +11,7 @@ Your miners connect to the proxy on your LAN; the proxy talks to Braiins Pool ov
 
 > **Unofficial.** This project is not made, endorsed or supported by Braiins. "Braiins" is a trademark of its owner.
 > The proxy binary is **not** included in this repository: it is downloaded from `downloads.braiins.com`
-> when the add-on is built, and its SHA-256 is verified against the value pinned in the `Dockerfile`.
+> when the app is built, and its SHA-256 is verified against the value pinned in the `Dockerfile`.
 > Check Braiins' own terms for the proxy before using it.
 
 ## Status
@@ -21,19 +23,19 @@ Your miners connect to the proxy on your LAN; the proxy talks to Braiins Pool ov
 [![Add this repository to your Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fbrunokutacho%2Fbraiins-farm-proxy-ha-addon)
 
 Click the button above (it opens your own Home Assistant), confirm, and then install
-**Braiins Farm Proxy (SV2)** from the Add-on Store.
+**Braiins Farm Proxy (SV2)** from the App Store.
 
-Or do it by hand: **Settings → Add-ons** (called **Apps** in recent versions) **→ Add-on Store → ⋮ → Repositories**,
-add `https://github.com/brunokutacho/braiins-farm-proxy-ha-addon`, and install the add-on. The first build takes a few minutes, because it happens on your device.
+Or do it by hand: **Settings → Apps → Install app** (the **App Store** button, bottom right) **→ ⋮ → Repositories**,
+add `https://github.com/brunokutacho/braiins-farm-proxy-ha-addon`, and install the app. The first build takes a few minutes, because it happens on your device.
 
-Then set `web_password` in the **Configuration** tab, start the add-on, and follow [the documentation](braiins_sv2_proxy/DOCS.md).
+Then set `web_password` in the **Configuration** tab, start the app, and follow [the documentation](braiins_sv2_proxy/DOCS.md).
 
 ## How it works
 - `braiins-proxy run` has no password option, and requests from loopback are not asked for one.
   So the proxy's web interface listens on `127.0.0.1:8081` inside the container only, and **nginx** publishes it on port 8080 with basic auth.
   If `web_password` is empty, the web interface is not exposed at all.
 - Miners connect to port 3333.
-- The proxy runs as an unprivileged user; its configuration lives in the add-on's `/data`.
+- The proxy runs as an unprivileged user; its configuration lives in the app's `/data`.
 
 ## Security notes
 - Miner → proxy is Stratum V1 in clear text on your LAN. Keep the proxy on a trusted network and do not forward port 3333 to the Internet.
@@ -47,7 +49,7 @@ The script reads the checksums from the same server as the binary, so they only 
 compare them with the values on <https://downloads.braiins.com/braiins-proxy/> before publishing.
 
 ## Troubleshooting
-Check the add-on's **Log** tab. If it is empty, find the container with `docker ps | grep braiins` and run `docker logs <name>`.
+Check the app's **Log** tab. If it is empty, find the container with `docker ps | grep braiins` and run `docker logs <name>`.
 Open an issue with the log output, your hardware and the miner model.
 
 ## Contributing
