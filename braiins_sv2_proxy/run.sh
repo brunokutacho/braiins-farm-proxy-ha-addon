@@ -40,7 +40,7 @@ NGINX_EOF
   nginx -c /etc/nginx/braiins.conf
   echo "Web interface protected by password on port 8080 (user: admin)"
 else
-  echo "WARNING: web_password is empty. The web interface is NOT exposed. Set a password in the add-on options."
+  echo "WARNING: web_password is empty. The web interface is NOT exposed. Set a password in the app options."
 fi
 
 echo "Starting: braiins-proxy run --http 127.0.0.1:8081"

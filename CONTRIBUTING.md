@@ -17,11 +17,11 @@ Problems with Braiins Farm Proxy itself (not with this packaging) belong to Brai
 
 ## Test locally
 1. Copy the `braiins_sv2_proxy` folder to the `/addons` folder of your Home Assistant.
-2. Reload the Add-on Store (⋮ → Check for updates). The add-on shows up under **Local add-ons**.
+2. Reload the App Store (⋮ → Check for updates). The app shows up in the local apps section.
 3. Install it, set `web_password`, start it, and check the **Log** tab.
 4. Point one miner at `<home-assistant-ip>:3333` and check the **Miners** page.
 
-If you installed the add-on from this repository too, stop and uninstall one of them first: they use the same ports.
+If you installed the app from this repository too, stop and uninstall one of them first: they use the same ports.
 
 ## Ground rules
 - **No Braiins binaries in the repository.** The proxy is downloaded at build time and verified by SHA-256.
@@ -29,7 +29,7 @@ If you installed the add-on from this repository too, stop and uninstall one of 
   with the ones published at <https://downloads.braiins.com/braiins-proxy/> before opening the pull request.
 - Keep the web interface protected: never publish it without a password.
 - No personal data in code, examples or docs. Use placeholders such as `<home-assistant-ip>` and `account.worker`.
-- Keep the add-on simple: prefer fewer options and safe defaults.
+- Keep the app simple: prefer fewer options and safe defaults.
 
 ## Ideas where help is welcome
 - Prebuilt container images, so installation does not need a build on the device.

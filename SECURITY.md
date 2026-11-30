@@ -1,6 +1,6 @@
 # Security policy
 
-This add-on sits between your miners and your pool, so security reports are taken seriously.
+This app sits between your miners and your pool, so security reports are taken seriously.
 
 ## Reporting a vulnerability
 Please do **not** open a public issue. Use GitHub's **Report a vulnerability** button in the
